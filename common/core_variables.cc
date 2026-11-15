@@ -547,9 +547,11 @@ int store_var(const char *name, int namelength, vartype *value, bool local) {
         vars[varindex].flags = VAR_HIDING;
     } else {
         /* Update existing variable */
-        if (matedit_mode == 1 &&
+        if ((matedit_mode == 1 || matedit_mode == 3) &&
                 matedit_level == vars[varindex].level &&
                 string_equals(name, namelength, matedit_name, matedit_length)) {
+            if (matedit_mode == 3)
+                return ERR_RESTRICTED_OPERATION;
             if (value->type == TYPE_REALMATRIX
                     || value->type == TYPE_COMPLEXMATRIX
                     || value->type == TYPE_LIST) {
