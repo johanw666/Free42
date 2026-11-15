@@ -22,6 +22,7 @@
 #include "core_helpers.h"
 #include "core_display.h"
 #include "core_variables.h"
+#include "core_commands3.h"
 
 
 // We cache vartype_real, vartype_complex, and vartype_string instances, to
@@ -550,17 +551,48 @@ int store_var(const char *name, int namelength, vartype *value, bool local) {
         if ((matedit_mode == 1 || matedit_mode == 3) &&
                 matedit_level == vars[varindex].level &&
                 string_equals(name, namelength, matedit_name, matedit_length)) {
-            if (matedit_mode == 3)
-                return ERR_RESTRICTED_OPERATION;
-            if (value->type == TYPE_REALMATRIX
-                    || value->type == TYPE_COMPLEXMATRIX
-                    || value->type == TYPE_LIST) {
-                matedit_i = matedit_j = 0;
+            if (matedit_mode == 1) {
+                if (value->type == TYPE_REALMATRIX
+                        || value->type == TYPE_COMPLEXMATRIX
+                        || value->type == TYPE_LIST) {
+                    matedit_i = matedit_j = 0;
+                } else {
+                    matedit_mode = 0;
+                    free(matedit_stack);
+                    matedit_stack = NULL;
+                    matedit_stack_depth = 0;
+                }
             } else {
-                matedit_mode = 0;
-                free(matedit_stack);
-                matedit_stack = NULL;
-                matedit_stack_depth = 0;
+                if (matedit_stack_depth > 0)
+                    return ERR_RESTRICTED_OPERATION;
+                /* Allow update only if dimensions don't change */
+                int4 rows, columns;
+                int err = matedit_get_dim(&rows, &columns);
+                if (err != ERR_NONE)
+                    /* Shouldn't happen */
+                    return ERR_INTERNAL_ERROR;
+                switch (value->type) {
+                    case TYPE_REALMATRIX: {
+                        vartype_realmatrix *rm = (vartype_realmatrix *) value;
+                        if (rows != rm->rows || columns != rm->columns)
+                            return ERR_RESTRICTED_OPERATION;
+                        break;
+                    }
+                    case TYPE_COMPLEXMATRIX: {
+                        vartype_complexmatrix *cm = (vartype_complexmatrix *) value;
+                        if (rows != cm->rows || columns != cm->columns)
+                            return ERR_RESTRICTED_OPERATION;
+                        break;
+                    }
+                    case TYPE_LIST: {
+                        vartype_list *list = (vartype_list *) value;
+                        if (rows != list->size || columns != 1)
+                            return ERR_RESTRICTED_OPERATION;
+                        break;
+                    }
+                    default:
+                        return ERR_RESTRICTED_OPERATION;
+                }
             }
         }
         free_vartype(vars[varindex].value);
