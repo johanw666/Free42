@@ -1819,9 +1819,9 @@ int vartype2string(const vartype *v, char *buf, int buflen, int max_mant_digits)
 
         case TYPE_COMPLEX: {
             phloat x, y;
-            char x_buf[22];
+            char x_buf[50];
             int x_len;
-            char y_buf[22];
+            char y_buf[50];
             int y_len;
             int i, ret_len;
 
@@ -1835,22 +1835,22 @@ int vartype2string(const vartype *v, char *buf, int buflen, int max_mant_digits)
                 y = ((vartype_complex *) v)->im;
             }
 
-            x_len = phloat2string(x, x_buf, 22,
+            x_len = phloat2string(x, x_buf, 50,
                                   0, digits, dispmode,
                                   flags.f.thousands_separators,
                                   max_mant_digits);
-            y_len = phloat2string(y, y_buf, 22,
+            y_len = phloat2string(y, y_buf, 50,
                                   0, digits, dispmode,
                                   flags.f.thousands_separators,
                                   max_mant_digits);
 
             if (x_len + y_len + 2 > buflen) {
                 /* Too long? Fall back on ENG 2 */
-                x_len = phloat2string(x, x_buf, 22,
+                x_len = phloat2string(x, x_buf, 50,
                                       0, 2, 2,
                                       flags.f.thousands_separators,
                                       max_mant_digits);
-                y_len = phloat2string(y, y_buf, 22,
+                y_len = phloat2string(y, y_buf, 50,
                                       0, 2, 2,
                                       flags.f.thousands_separators,
                                       max_mant_digits);
