@@ -341,7 +341,7 @@ int docmd_putm(arg_struct *arg) {
 
     if (stack[sp]->type == TYPE_STRING)
         return ERR_ALPHA_DATA_IS_INVALID;
-    else if (stack[sp]->type == TYPE_REAL || stack[sp]->type == TYPE_COMPLEX)
+    else if (stack[sp]->type != TYPE_REALMATRIX && stack[sp]->type != TYPE_COMPLEXMATRIX)
         return ERR_INVALID_TYPE;
 
     if (m->type == TYPE_REALMATRIX) {
@@ -1617,8 +1617,6 @@ int docmd_min(arg_struct *arg) {
 
 int docmd_find(arg_struct *arg) {
     vartype *m;
-    if (stack[sp]->type == TYPE_REALMATRIX || stack[sp]->type == TYPE_COMPLEXMATRIX)
-        return ERR_INVALID_TYPE;
     int err = matedit_get(&m);
     if (err != ERR_NONE)
         return err;

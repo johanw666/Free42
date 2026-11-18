@@ -399,7 +399,7 @@ const command_spec cmd_array[] =
     { /* VMSOLVE */     docmd_vmsolve,     "SOLVE",               0x44, 0x00, 0x00, 0x00,  5, ARG_OTHER,  0, 0, NA_T },
     { /* MAX */         docmd_max,         "[MAX]",               0x00, 0x00, 0xa6, 0xeb,  5, ARG_NONE,   0, 0, NA_T },
     { /* MIN */         docmd_min,         "[MIN]",               0x00, 0x00, 0xa6, 0xea,  5, ARG_NONE,   0, 0, NA_T },
-    { /* FIND */        docmd_find,        "[F\311ND]",           0x00, 0x00, 0xa6, 0xec,  6, ARG_NONE,   1, 0, FUNC },
+    { /* FIND */        docmd_find,        "[F\311ND]",           0x00, 0x00, 0xa6, 0xec,  6, ARG_NONE,   1, 0, 0x13 },
     { /* XROM */        docmd_xrom,        "XROM",                0x24, 0x00, 0x00, 0x00,  4, ARG_OTHER,  0, 0, NA_T },
 
     /* Here endeth the original Free42 function table. */
