@@ -1969,7 +1969,8 @@ int clear_prgm_by_index(int prgm_index) {
     if (prgm_index < 0 || prgm_index >= prgms_count)
         return ERR_LABEL_NOT_FOUND;
     clear_all_rtns();
-    if (prgm_index == current_prgm)
+    bool clearing_current = prgm_index == current_prgm;
+    if (clearing_current)
         pc = -1;
     else if (current_prgm > prgm_index)
         current_prgm--;
@@ -1997,7 +1998,7 @@ int clear_prgm_by_index(int prgm_index) {
         pc = saved_pc;
     }
     update_catalog();
-    return ERR_NONE;
+    return clearing_current ? ERR_STOP : ERR_NONE;
 }
 
 void clear_prgm_lines(int4 count) {
