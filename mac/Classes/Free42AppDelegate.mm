@@ -554,7 +554,8 @@ static void low_battery_checker(CFRunLoopTimerRef timer, void *info) {
 
 - (IBAction) editKeymap:(id)sender {
     NSString *keymapFileName = [NSString stringWithFormat:@"%s/Library/Application Support/Free42/keymap.txt", getenv("HOME")];
-    [[NSWorkspace sharedWorkspace] openFile:keymapFileName];
+    NSURL *url = [NSURL fileURLWithPath:keymapFileName];
+    [[NSWorkspace sharedWorkspace] openURL:url];
 }
 
 - (IBAction) showPreferences:(id)sender {
