@@ -347,7 +347,7 @@ static void low_battery_checker(CFRunLoopTimerRef timer, void *info) {
         [mainWindow setFrameOrigin:pt];
     }
     
-    sz.width = 373;
+    sz.width = 375;
     sz.height = state.printWindowKnown ? state.printWindowHeight : 600;
     sz.height = 18 * floor(sz.height / 18);
     [printWindow setContentSize:sz];
