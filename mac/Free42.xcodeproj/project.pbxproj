@@ -133,6 +133,8 @@
 		E9BDC81930C997E40027115E /* UniformTypeIdentifiers.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E9BDC81730C997D00027115E /* UniformTypeIdentifiers.framework */; };
 		E9BF15C32222E725009F559F /* FileOpenPanel.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9BF15BF2222E725009F559F /* FileOpenPanel.mm */; };
 		E9BF15C42222E725009F559F /* FileSavePanel.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9BF15C12222E725009F559F /* FileSavePanel.mm */; };
+		E9CFA08630C9D50D00ADD7B1 /* EscWindow.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9CFA08530C9D50D00ADD7B1 /* EscWindow.mm */; };
+		E9CFA08730C9D50D00ADD7B1 /* EscWindow.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9CFA08530C9D50D00ADD7B1 /* EscWindow.mm */; };
 		E9DDAC7522FF861F00E994AF /* StateNameWindow.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9DDAC7422FF861F00E994AF /* StateNameWindow.mm */; };
 		E9E059D422FEF075009DDC40 /* StatesWindow.mm in Sources */ = {isa = PBXBuildFile; fileRef = E9E059D322FEF075009DDC40 /* StatesWindow.mm */; };
 		E9E059D622FEF1E6009DDC40 /* StatesWindow.h in Sources */ = {isa = PBXBuildFile; fileRef = E9E059D522FEF1E6009DDC40 /* StatesWindow.h */; };
@@ -292,6 +294,8 @@
 		E9BF15C02222E725009F559F /* FileOpenPanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = FileOpenPanel.h; path = Classes/FileOpenPanel.h; sourceTree = "<group>"; };
 		E9BF15C12222E725009F559F /* FileSavePanel.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = FileSavePanel.mm; path = Classes/FileSavePanel.mm; sourceTree = "<group>"; };
 		E9BF15C22222E725009F559F /* FileSavePanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = FileSavePanel.h; path = Classes/FileSavePanel.h; sourceTree = "<group>"; };
+		E9CFA08430C9D50D00ADD7B1 /* EscWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = EscWindow.h; path = Classes/EscWindow.h; sourceTree = "<group>"; };
+		E9CFA08530C9D50D00ADD7B1 /* EscWindow.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = EscWindow.mm; path = Classes/EscWindow.mm; sourceTree = "<group>"; };
 		E9DDAC7322FF861F00E994AF /* StateNameWindow.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = StateNameWindow.h; path = Classes/StateNameWindow.h; sourceTree = "<group>"; };
 		E9DDAC7422FF861F00E994AF /* StateNameWindow.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = StateNameWindow.mm; path = Classes/StateNameWindow.mm; sourceTree = "<group>"; };
 		E9E059D322FEF075009DDC40 /* StatesWindow.mm */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; name = StatesWindow.mm; path = Classes/StatesWindow.mm; sourceTree = "<group>"; };
@@ -360,6 +364,8 @@
 				E97925421698893000598A02 /* CalcView.mm */,
 				E9E394C425A953050001FDC9 /* DisabledMenuItem.h */,
 				E9E394C325A953050001FDC9 /* DisabledMenuItem.mm */,
+				E9CFA08430C9D50D00ADD7B1 /* EscWindow.h */,
+				E9CFA08530C9D50D00ADD7B1 /* EscWindow.mm */,
 				E9BF15C02222E725009F559F /* FileOpenPanel.h */,
 				E9BF15BF2222E725009F559F /* FileOpenPanel.mm */,
 				E9BF15C22222E725009F559F /* FileSavePanel.h */,
@@ -834,6 +840,7 @@
 				E97925491698896300598A02 /* ProgramListDataSource.mm in Sources */,
 				E979254B1698897600598A02 /* shell_skin.mm in Sources */,
 				E97925501698ED2B00598A02 /* URLTextField.mm in Sources */,
+				E9CFA08730C9D50D00ADD7B1 /* EscWindow.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -881,6 +888,7 @@
 				E969E2442603F14900EABB28 /* ProgramListDataSource.mm in Sources */,
 				E969E2452603F14900EABB28 /* shell_skin.mm in Sources */,
 				E969E2462603F14900EABB28 /* URLTextField.mm in Sources */,
+				E9CFA08630C9D50D00ADD7B1 /* EscWindow.mm in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
