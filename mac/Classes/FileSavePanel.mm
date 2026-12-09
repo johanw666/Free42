@@ -16,6 +16,7 @@
  *****************************************************************************/
 
 #import "FileSavePanel.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @implementation FileSavePanel
 
@@ -40,9 +41,9 @@
 
     NSString *theSuffix = [suffixes objectAtIndex:0];
     if ([theSuffix isEqualToString:@"*"])
-        [panel setAllowedFileTypes:nil];
+        [panel setAllowedContentTypes:[NSArray array]];
     else
-        [panel setAllowedFileTypes:[NSArray arrayWithObject:theSuffix]];
+        [panel setAllowedContentTypes:[NSArray arrayWithObject:[UTType typeWithFilenameExtension:theSuffix]]];
     [panel setTitle:title];
     
     NSRange range = [path rangeOfString:@"/" options:NSBackwardsSearch];
@@ -84,9 +85,9 @@
     selectedSuffix = selectedItemIndex;
     NSString *theSuffix = [suffixes objectAtIndex:selectedSuffix];
     if ([theSuffix isEqualToString:@"*"])
-        [panel setAllowedFileTypes:nil];
+        [panel setAllowedContentTypes:[NSArray array]];
     else
-        [panel setAllowedFileTypes:[NSArray arrayWithObject:theSuffix]];
+        [panel setAllowedContentTypes:[NSArray arrayWithObject:[UTType typeWithFilenameExtension:theSuffix]]];
 }
 
 - (NSString *) appendSuffix:(NSString *)path {

@@ -1098,7 +1098,7 @@ void skin_repaint(NSRect *rect, bool shortcuts) {
         }
     }
 
-    NSAppearance *currentAppearance = [NSAppearance  currentAppearance];
+    NSAppearance *currentAppearance = [NSAppearance  currentDrawingAppearance];
     if (currentAppearance.name == NSAppearanceNameDarkAqua) {
         CGContextSetRGBFillColor(myContext, 0.0, 0.0, 0.0, 0.15);
         CGContextFillRect(myContext, NSRectToCGRect(*rect));

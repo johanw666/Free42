@@ -101,7 +101,7 @@
 
 - (void)drawRect:(NSRect)rect {
     bool dark = false;
-    NSAppearance *currentAppearance = [NSAppearance  currentAppearance];
+    NSAppearance *currentAppearance = [NSAppearance  currentDrawingAppearance];
     if (currentAppearance.name == NSAppearanceNameDarkAqua)
         dark = true;
 
