@@ -150,7 +150,7 @@ static NSString *export_path = nil;
             pctrl.sourceView = calc;
             pctrl.sourceRect = CGRectMake(0, 0, calc.bounds.size.width, 10);
         }
-        [self.window.rootViewController presentViewController:activityViewController animated:YES completion:nil];
+        [RootViewController presentViewController:activityViewController animated:YES completion:nil];
     } else {
         core_export_programs((int) count, indexes, [export_path UTF8String]);
         [export_path release];

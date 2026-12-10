@@ -128,7 +128,7 @@
     }];
     [alert addAction:cancelAction];
     [alert addAction:okAction];
-    [self.window.rootViewController presentViewController:alert animated:YES completion:nil];
+    [RootViewController presentViewController:alert animated:YES completion:nil];
 }
 
 - (void) switchTo2 {
@@ -203,7 +203,7 @@
     alert.textFields.firstObject.text = name;
     [alert addAction:cancelAction];
     [alert addAction:okAction];
-    [self.window.rootViewController presentViewController:alert animated:YES completion:^(void) {
+    [RootViewController presentViewController:alert animated:YES completion:^(void) {
         [alert.textFields.firstObject selectAll:nil];
     }];
 }
@@ -364,7 +364,7 @@
     }];
     [alert addAction:cancelAction];
     [alert addAction:okAction];
-    [self.window.rootViewController presentViewController:alert animated:YES completion:nil];
+    [RootViewController presentViewController:alert animated:YES completion:nil];
 }
 
 - (void) doDelete2 {
@@ -391,7 +391,7 @@
         pctrl.sourceView = self;
         pctrl.sourceRect = navBar.bounds;
     }
-    [self.window.rootViewController presentViewController:activityViewController animated:YES completion:nil];
+    [RootViewController presentViewController:activityViewController animated:YES completion:nil];
 }
 
 - (void) tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath {
