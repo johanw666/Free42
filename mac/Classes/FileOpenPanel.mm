@@ -16,6 +16,7 @@
  *****************************************************************************/
 
 #import "FileOpenPanel.h"
+#import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 
 @implementation FileOpenPanel
 
@@ -42,9 +43,9 @@
 
     NSString *theSuffix = [suffixes objectAtIndex:0];
     if ([theSuffix isEqualToString:@"*"])
-        [panel setAllowedFileTypes:nil];
+        [panel setAllowedContentTypes:[NSArray array]];
     else
-        [panel setAllowedFileTypes:[NSArray arrayWithObject:theSuffix]];
+        [panel setAllowedContentTypes:[NSArray arrayWithObject:[UTType typeWithFilenameExtension:theSuffix]]];
     [panel setTitle:title];
 
     NSView *accessoryView = [[NSView alloc] initWithFrame:NSMakeRect(0.0, 0.0, 260, 32.0)];
@@ -82,9 +83,9 @@
     selectedSuffix = selectedItemIndex;
     NSString *theSuffix = [suffixes objectAtIndex:selectedSuffix];
     if ([theSuffix isEqualToString:@"*"])
-        [panel setAllowedFileTypes:nil];
+        [panel setAllowedContentTypes:[NSArray array]];
     else
-        [panel setAllowedFileTypes:[NSArray arrayWithObject:theSuffix]];
+        [panel setAllowedContentTypes:[NSArray arrayWithObject:[UTType typeWithFilenameExtension:theSuffix]]];
 }
 
 - (NSArray *) paths {

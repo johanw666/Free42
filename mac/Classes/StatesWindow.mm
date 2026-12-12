@@ -352,4 +352,8 @@
     [self close];
 }
 
+- (void) cancel:(id)sender {
+    [self close];
+}
+
 @end

@@ -370,7 +370,7 @@ static void tbnonewliner() {
         pctrl.sourceView = self;
         pctrl.sourceRect = navBar.bounds;
     }
-    [self.window.rootViewController presentViewController:activityViewController animated:YES completion:nil];
+    [RootViewController presentViewController:activityViewController animated:YES completion:nil];
 }
 
 - (IBAction) done {

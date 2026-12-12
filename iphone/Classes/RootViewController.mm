@@ -89,6 +89,8 @@ static RootViewController *instance;
     [self.view addSubview:alphaKeyboardView];
     [self.view addSubview:calcView];
     [self layoutSubViews];
+
+    [RootViewController hideTopEdgeEffects:self.view];
     
     // Make the strip above the content area black. On iPhone
     // and iPod touch, this turns the status bar black; on iPad,
@@ -100,6 +102,15 @@ static RootViewController *instance;
     [calcView setActive:true];
     //[window makeKeyAndVisible];
     window.rootViewController = self;
+}
+
++ (void) hideTopEdgeEffects:(UIView *) view {
+    if (@available(iOS 26.0, *)) {
+        if ([view isKindOfClass:[UIScrollView class]])
+            ((UIScrollView *) view).topEdgeEffect.hidden = YES;
+        for (UIView *subview in view.subviews)
+            [self hideTopEdgeEffects:subview];
+    }
 }
 
 - (UIStatusBarStyle) preferredStatusBarStyle {
@@ -216,10 +227,12 @@ bool shell_low_battery() {
                      actionWithTitle:@"OK"
                      style:UIAlertActionStyleDefault
                      handler:nil]];
+    [RootViewController hideTopEdgeEffects:ctrl.view];
     [instance presentViewController:ctrl animated:YES completion:nil];
 }
 
 + (void) presentViewController:(UIViewController *)ctrl animated:(BOOL)a completion:(void (^)(void))completion {
+    [RootViewController hideTopEdgeEffects:ctrl.view];
     [instance presentViewController:ctrl animated:a completion:completion];
 }
 
